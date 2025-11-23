@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Resultado Ejercicio 1</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+  <main class="container">
+    <h1 class="title">Resultado - Ejercicio 1</h1>
+
+    <div class="card result">
+      <p><strong>Nombre:</strong> {{ nombre }}</p>
+      <p><strong>Edad:</strong> {{ edad }}</p>
+      <p><strong>Tarros:</strong> {{ tarros }} (Precio unitario: ${{ precio_unit }})</p>
+      <hr>
+      <p><strong>Total sin descuento:</strong> ${{ total_sin_desc }}</p>
+      <p><strong>Descuento aplicado:</strong> {{ descuento_pct }}% ( = ${{ descuento_val }} )</p>
+      <p class="big"><strong>Total a pagar:</strong> ${{ total_con_desc }}</p>
+    </div>
+
+    <div class="actions">
+      <a class="btn btn-link" href="{{ url_for('ejercicio1') }}">Hacer otro cálculo</a>
+      <a class="btn btn-link" href="{{ url_for('index') }}">Volver al menú</a>
+    </div>
+  </main>
+</body>
+</html>

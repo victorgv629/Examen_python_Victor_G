@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Ejercicio 1 - Compra de pinturas</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+  <main class="container">
+    <h1 class="title">Ejercicio 1</h1>
+
+     <h2 class="title">Calculo de compras</h2>
+    <p class="desc">Calculo de total por compra de tarros de pintura ($9.000 c/u) con descuentos por edad.</p>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="flash">
+          {% for cat, msg in messages %}
+            <div class="flash-{{ cat }}">{{ msg }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    <form method="post" class="form">
+      <label>Ingresa tu Nombre</label>
+      <input type="text" name="nombre" value="{{ nombre|default('') }}">
+
+      <label>Ingresa tu Edad</label>
+      <input type="number" name="edad" min="0" value="{{ edad|default('') }}">
+
+      <label>ingresa la Cantidad de tarros de pintura a comprar</label>
+      <input type="number" name="tarros" min="0" value="{{ tarros|default('') }}">
+
+      <div class="actions">
+        <button type="submit" class="btn btn-primary">Calcular</button>
+        <a class="btn btn-link" href="{{ url_for('index') }}">Volver</a>
+      </div>
+    </form>
+  </main>
+</body>
+</html>
